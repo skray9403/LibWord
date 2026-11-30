@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 jobs:
-  build-linux:
-    name: Build Linux (binary, .deb, AppImage)
+  build-fedora:
+    name: Build Fedora / Linux (.rpm, AppImage, binary)
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout repository
@@ -32,20 +32,23 @@ jobs:
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
 
-      - name: Build and package LibWord (AppImage, .deb, .tar.gz)
+      - name: Build and package LibWord for Fedora (.rpm, AppImage, .tar.gz)
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
         run: |
-          bash packaging/linux/package.sh --formats "appimage deb tar"
+          bash packaging/linux/package.sh --formats "rpm appimage tar"
           mkdir -p libword-dist
           cp target/release/wordcraft libword-dist/libword-linux-x86_64
-          for f in dist/*; do
+          for f in dist/release/*; do
+            [ -f "$f" ] || continue
             base="$(basename "$f")"
             cp "$f" "libword-dist/${base/wordcraft/libword}"
           done
           ls -lh libword-dist/
 
-      - name: Upload LibWord Linux artifacts
+      - name: Upload LibWord Fedora / Linux artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: libword-linux-x86_64
+          name: libword-fedora-linux-x86_64
           path: libword-dist/
           if-no-files-found: error
