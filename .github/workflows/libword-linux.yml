@@ -1,0 +1,51 @@
+name: LibWord Linux Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-linux:
+    name: Build Linux (binary, .deb, AppImage)
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev \
+            libxrandr-dev libxi-dev libgtk-3-dev libfontconfig1-dev libfreetype-dev \
+            mesa-vulkan-drivers libfuse2 desktop-file-utils curl ca-certificates
+          curl -fsSL https://github.com/goreleaser/nfpm/releases/download/v2.41.1/nfpm_2.41.1_amd64.deb -o /tmp/nfpm.deb
+          sudo dpkg -i /tmp/nfpm.deb
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@1.95
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build and package LibWord (AppImage, .deb, .tar.gz)
+        run: |
+          bash packaging/linux/package.sh --formats "appimage deb tar"
+          mkdir -p libword-dist
+          cp target/release/wordcraft libword-dist/libword-linux-x86_64
+          for f in dist/*; do
+            base="$(basename "$f")"
+            cp "$f" "libword-dist/${base/wordcraft/libword}"
+          done
+          ls -lh libword-dist/
+
+      - name: Upload LibWord Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: libword-linux-x86_64
+          path: libword-dist/
+          if-no-files-found: error

@@ -7,8 +7,9 @@ use std::sync::Arc;
 use egui::{Align2, Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Rect, Stroke, Visuals};
 
 /// WordCraft's app colour (and its darker ink for text on light backgrounds).
-pub const APP_COLOR: Color32 = Color32::from_rgb(0x3B, 0x5B, 0xDB);
-pub const APP_INK: Color32 = Color32::from_rgb(0x2B, 0x47, 0xB5);
+// GNOME Adwaita Blue (@blue_3 / @blue_4)
+pub const APP_COLOR: Color32 = Color32::from_rgb(0x35, 0x84, 0xE4);
+pub const APP_INK: Color32 = Color32::from_rgb(0x1C, 0x71, 0xD8);
 
 /// The interface theme setting (File › Options › General, View › Interface Theme): a fixed light or
 /// dark palette, or `System`, which follows the OS light/dark appearance live (#115). Dark page
@@ -344,22 +345,23 @@ pub struct Tokens {
 
 impl Tokens {
     pub fn light() -> Self {
+        // GTK4 / libadwaita Light palette
         Tokens {
             dark: false,
-            title_bar: Color32::from_rgb(0xF0, 0xF0, 0xF0),
-            ribbon: Color32::from_rgb(0xF9, 0xF9, 0xF9),
-            tab_strip: Color32::from_rgb(0xF0, 0xF0, 0xF0),
-            canvas: Color32::from_rgb(0xE6, 0xE6, 0xE6),
-            panel: Color32::from_rgb(0xFA, 0xFA, 0xFA),
-            border: Color32::from_rgb(0xE1, 0xE1, 0xE1),
-            border_strong: Color32::from_rgb(0xC8, 0xC8, 0xC8),
-            text: Color32::from_rgb(0x24, 0x24, 0x24),
-            text_dim: Color32::from_rgb(0x61, 0x61, 0x61),
-            text_disabled: Color32::from_rgb(0xA8, 0xA8, 0xA8),
-            icon: Color32::from_rgb(0x42, 0x42, 0x42),
-            hover: Color32::from_rgb(0xE6, 0xE6, 0xE6),
+            title_bar: Color32::from_rgb(0xEB, 0xEB, 0xEB),
+            ribbon: Color32::from_rgb(0xFA, 0xFA, 0xFA),
+            tab_strip: Color32::from_rgb(0xEB, 0xEB, 0xEB),
+            canvas: Color32::from_rgb(0xE1, 0xE1, 0xE1),
+            panel: Color32::from_rgb(0xFF, 0xFF, 0xFF),
+            border: Color32::from_rgb(0xDE, 0xDD, 0xDA),
+            border_strong: Color32::from_rgb(0xC0, 0xBF, 0xBC),
+            text: Color32::from_rgb(0x2E, 0x34, 0x36),
+            text_dim: Color32::from_rgb(0x5E, 0x5C, 0x64),
+            text_disabled: Color32::from_rgb(0x9A, 0x99, 0x96),
+            icon: Color32::from_rgb(0x3D, 0x38, 0x46),
+            hover: Color32::from_rgb(0xE5, 0xE5, 0xE5),
             pressed: Color32::from_rgb(0xD6, 0xD6, 0xD6),
-            checked: Color32::from_rgb(0xDD, 0xE3, 0xF8),
+            checked: Color32::from_rgb(0xDC, 0xEA, 0xFB),
             accent: APP_COLOR,
             nav: APP_COLOR,
             accent_text: APP_INK,
@@ -409,25 +411,26 @@ impl Tokens {
         }
     }
     pub fn dark() -> Self {
+        // GTK4 / libadwaita Dark palette
         Tokens {
             dark: true,
-            title_bar: Color32::from_rgb(0x1F, 0x1F, 0x1F),
-            ribbon: Color32::from_rgb(0x29, 0x29, 0x29),
-            tab_strip: Color32::from_rgb(0x1F, 0x1F, 0x1F),
-            canvas: Color32::from_rgb(0x14, 0x14, 0x14),
-            panel: Color32::from_rgb(0x26, 0x26, 0x26),
-            border: Color32::from_rgb(0x3A, 0x3A, 0x3A),
-            border_strong: Color32::from_rgb(0x55, 0x55, 0x55),
-            text: Color32::from_rgb(0xEE, 0xEE, 0xEE),
-            text_dim: Color32::from_rgb(0xC8, 0xC8, 0xC8),
-            text_disabled: Color32::from_rgb(0x6A, 0x6A, 0x6A),
-            icon: Color32::from_rgb(0xDD, 0xDD, 0xDD),
-            hover: Color32::from_rgb(0x3D, 0x3D, 0x3D),
-            pressed: Color32::from_rgb(0x4A, 0x4A, 0x4A),
-            checked: Color32::from_rgb(0x2E, 0x3A, 0x66),
-            accent: Color32::from_rgb(0x7A, 0x93, 0xF0),
-            nav: Color32::from_rgb(0x27, 0x31, 0x5C),
-            accent_text: Color32::from_rgb(0x9C, 0xB0, 0xF5),
+            title_bar: Color32::from_rgb(0x30, 0x30, 0x30),
+            ribbon: Color32::from_rgb(0x24, 0x24, 0x24),
+            tab_strip: Color32::from_rgb(0x30, 0x30, 0x30),
+            canvas: Color32::from_rgb(0x1E, 0x1E, 0x1E),
+            panel: Color32::from_rgb(0x38, 0x38, 0x38),
+            border: Color32::from_rgb(0x40, 0x40, 0x40),
+            border_strong: Color32::from_rgb(0x52, 0x52, 0x52),
+            text: Color32::from_rgb(0xFF, 0xFF, 0xFF),
+            text_dim: Color32::from_rgb(0xB8, 0xB8, 0xB8),
+            text_disabled: Color32::from_rgb(0x77, 0x76, 0x7B),
+            icon: Color32::from_rgb(0xE8, 0xE8, 0xE8),
+            hover: Color32::from_rgb(0x3C, 0x3C, 0x3C),
+            pressed: Color32::from_rgb(0x48, 0x48, 0x48),
+            checked: Color32::from_rgb(0x2A, 0x41, 0x61),
+            accent: Color32::from_rgb(0x78, 0xAE, 0xED),
+            nav: Color32::from_rgb(0x1C, 0x71, 0xD8),
+            accent_text: Color32::from_rgb(0x99, 0xC1, 0xF1),
             // Dark text on the light dark-theme accent: white on #7a93f0 is only 2.9:1 (#655).
             on_accent: Color32::from_rgb(0x11, 0x16, 0x2E),
             input: Color32::from_rgb(0x1E, 0x1E, 0x1E),
@@ -735,8 +738,8 @@ fn visuals(t: &Tokens) -> Visuals {
     v.extreme_bg_color = t.input;
     v.faint_bg_color = t.panel;
     v.window_stroke = Stroke::new(1.0, t.border_strong);
-    v.window_corner_radius = CornerRadius::same(8);
-    v.menu_corner_radius = CornerRadius::same(6);
+    v.window_corner_radius = CornerRadius::same(12);
+    v.menu_corner_radius = CornerRadius::same(10);
     v.selection.bg_fill = t.selection;
     v.selection.stroke = Stroke::new(1.0, t.accent);
     v.hyperlink_color = t.accent_text;
@@ -746,16 +749,16 @@ fn visuals(t: &Tokens) -> Visuals {
     v.widgets.inactive.weak_bg_fill = t.input;
     v.widgets.inactive.bg_stroke = Stroke::new(1.0, t.input_border);
     v.widgets.inactive.fg_stroke = Stroke::new(1.0, t.text);
-    v.widgets.inactive.corner_radius = CornerRadius::same(4);
+    v.widgets.inactive.corner_radius = CornerRadius::same(6);
     v.widgets.hovered.bg_fill = t.hover;
     v.widgets.hovered.weak_bg_fill = t.hover;
     v.widgets.hovered.bg_stroke = Stroke::new(1.0, t.border_strong);
     v.widgets.hovered.fg_stroke = Stroke::new(1.0, t.text);
-    v.widgets.hovered.corner_radius = CornerRadius::same(4);
+    v.widgets.hovered.corner_radius = CornerRadius::same(6);
     v.widgets.active.bg_fill = t.pressed;
     v.widgets.active.weak_bg_fill = t.pressed;
     v.widgets.active.fg_stroke = Stroke::new(1.0, t.text);
-    v.widgets.active.corner_radius = CornerRadius::same(4);
+    v.widgets.active.corner_radius = CornerRadius::same(6);
     v.widgets.open.bg_fill = t.pressed;
     v.widgets.open.weak_bg_fill = t.pressed;
     v.popup_shadow = egui::Shadow { offset: [0, 4], blur: 16, spread: 0, color: Color32::from_black_alpha(if t.dark { 120 } else { 40 }) };
